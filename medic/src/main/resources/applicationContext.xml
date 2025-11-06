@@ -45,9 +45,9 @@
     <!-- DataSource Configuration -->
     <bean id="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
         <property name="driverClassName" value="com.mysql.cj.jdbc.Driver" />
-        <property name="url" value="jdbc:mysql://localhost:3306/medic" />
-        <property name="username" value="medicuser" />
-        <property name="password" value="Medic@123" />
+        <property name="url" value="${SPRING_DATASOURCE_URL}" />
+        <property name="username" value="${SPRING_DATASOURCE_USERNAME}" />
+        <property name="password" value="${SPRING_DATASOURCE_PASSWORD}" />
     </bean>
 
     <!-- Enable Annotation-Based Transaction Management -->

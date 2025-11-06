@@ -6,6 +6,9 @@ import path from "path";
 import { fileURLToPath } from "url";
 import cors from "cors";
 import bcrypt from "bcrypt";
+import dotenv from "dotenv";
+
+dotenv.config();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -24,11 +27,10 @@ const io = new Server(server, {
 
 // ===== MySQL connection =====
 const db = mysql.createPool({
-  host: "localhost",
-  user: "medicuser",
-  password: "Medic@123",
-  database: "bank",
-  port: 3306
+  host: process.env.DB_HOST ,
+  user: process.env.DB_USER ,
+  password: process.env.DB_PASSWORD ,
+  database: process.env.DB_NAME,
 });
 
 // ===== ROUTES =====

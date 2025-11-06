@@ -1,0 +1,90 @@
+version: "3.9"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_container
+    restart: always
+    env_file:
+      - ./.env
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./dbinit.sql:/docker-entrypoint-initdb.d/dbinit.sql
+    networks:
+      - app-network
+
+  java-service:
+    build:
+      context: ./medic
+    container_name: java_container
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql
+    env_file:
+      - ./.env
+    environment:
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+    networks:
+      - app-network
+
+  express-backend:
+    build:
+      context: ./messaging
+    container_name: express_container
+    ports:
+      - "4000:4000"
+    depends_on:
+      - mysql
+    env_file:
+      - ./.env
+    environment:
+      DB_HOST: mysql
+      DB_USER: ${MYSQL_USER}
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+      DB_NAME: ${MYSQL_DATABASE}
+    networks:
+      - app-network
+
+  react-frontend:
+    build:
+      context: ./messaging-app
+    container_name: react_container
+    depends_on:
+      - express-backend
+      - java-service
+    networks:
+      - app-network
+    # Expose port to Nginx (optional if you don't need direct access)
+    expose:
+      - "5174"
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx_container
+    ports:
+      - "5174:5174"
+    depends_on:
+      - react-frontend
+      - express-backend
+      - java-service
+    volumes:
+      - ./messaging-app/nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - app-network
+
+volumes:
+  mysql-data:
+
+networks:
+  app-network:
+    driver: bridge
