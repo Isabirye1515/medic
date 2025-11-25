@@ -13,7 +13,7 @@ import java.util.stream.Collectors;
 @Service
 public class ReportService {
 
-    private static final String PATIENT_API_BASE_URL = "http://localhost:8080/medic/api/patients";
+    private static final String PATIENT_API_BASE_URL = "http://localhost:8080/api/patients";
     
     @Autowired
     private RestTemplate restTemplate;

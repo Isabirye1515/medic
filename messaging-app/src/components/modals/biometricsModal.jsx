@@ -44,7 +44,7 @@ const BiometricsModal = ({ patient, open, onClose }) => {
         if (patient && open) {
             const checkExistingBiometrics = async () => {
                 try {
-                    const response = await fetch(`http://localhost:8080/medic/api/patient/${patient.id}`);
+                    const response = await fetch(`http://localhost:8080/api/patient/${patient.id}`);
                     if (response.ok) {
                         const biometrics = await response.json();
                         setExistingBiometrics(biometrics);
@@ -73,7 +73,7 @@ const BiometricsModal = ({ patient, open, onClose }) => {
             setShowSuccess(false);
             
             try {
-                const url = 'http://localhost:8080/medic/biometrics';
+                const url = 'http://localhost:8080/biometrics';
                 const method = existingBiometrics ? 'PUT' : 'POST';
                 
                 const biometricsData = existingBiometrics 

@@ -51,7 +51,7 @@ const DispenserForm = () => {
             setShowSuccess(false);
             
             try {
-                const response = await fetch('http://localhost:8080/medic/api/dispensers', {
+                const response = await fetch('http://localhost:8080/api/dispensers', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',

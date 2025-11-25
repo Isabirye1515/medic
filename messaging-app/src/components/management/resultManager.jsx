@@ -25,7 +25,7 @@ const ResultManager = () => {
   // Fetch all results
   const fetchResults = async () => {
     try {
-      const res = await fetch("http://localhost:8080/medic/api/results");
+      const res = await fetch("http://localhost:8080/api/results");
       const data = await res.json();
       setResults(data);
     } catch (err) {
@@ -49,7 +49,7 @@ const ResultManager = () => {
     setLoading(true);
     try {
       const res = await fetch(
-        `http://localhost:8080/medic/api/results/${selectedResult.id}`,
+        `http://localhost:8080/api/results/${selectedResult.id}`,
         {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
@@ -81,7 +81,7 @@ const ResultManager = () => {
     if (!window.confirm("Are you sure you want to delete this result?")) return;
     try {
       const res = await fetch(
-        `http://localhost:8080/medic/api/results/${id}`,
+        `http://localhost:8080/api/results/${id}`,
         { method: "DELETE" }
       );
       if (res.ok) {

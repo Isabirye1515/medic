@@ -86,7 +86,7 @@ const ResultModal = ({ patient, open, onClose, existingResultProp }) => {
         };
 
         try {
-            const url = 'http://localhost:8080/medic/api/results';
+            const url = 'http://localhost:8080/api/results';
             const method = existingResult ? 'PUT' : 'POST';
 
             const response = await fetch(url, {

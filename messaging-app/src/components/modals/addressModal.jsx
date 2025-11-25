@@ -44,7 +44,7 @@ const AddressModal = ({ patient, open, onClose }) => {
         if (patient && open) {
             const checkExistingAddress = async () => {
                 try {
-                    const response = await fetch(`http://localhost:8080/medic/api/addresses/${patient.id}`);
+                    const response = await fetch(`http://localhost:8080/api/addresses/${patient.id}`);
                     if (response.ok) {
                         const address = await response.json();
                         setExistingAddress(address);
@@ -73,7 +73,7 @@ const AddressModal = ({ patient, open, onClose }) => {
             setShowSuccess(false);
             
             try {
-                const url = 'http://localhost:8080/medic/api/addresses';
+                const url = 'http://localhost:8080/api/addresses';
                 const method = existingAddress ? 'PUT' : 'POST';
                 
                 const addressData = existingAddress 

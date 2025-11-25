@@ -54,7 +54,7 @@ const DosageModal = ({ patient, open, onClose }) => {
     const fetchMedicinePrices = async () => {
         setLoadingPrices(true);
         try {
-            const response = await fetch('http://localhost:8080/medic/api/medicine-prices');
+            const response = await fetch('http://localhost:8080/api/medicine-prices');
             if (response.ok) {
                 const data = await response.json();
                 setMedicinePrices(data);
@@ -69,7 +69,7 @@ const DosageModal = ({ patient, open, onClose }) => {
     const fetchDispensers = async () => {
         setLoadingDispensers(true);
         try {
-            const response = await fetch('http://localhost:8080/medic/api/dispensers');
+            const response = await fetch('http://localhost:8080/api/dispensers');
             if (response.ok) {
                 const data = await response.json();
                 setDispensers(data);
@@ -108,7 +108,7 @@ const DosageModal = ({ patient, open, onClose }) => {
                     patient: patient ? { id: patient.id } : null
                 };
 
-                const response = await fetch('http://localhost:8080/medic/api/dosages', {
+                const response = await fetch('http://localhost:8080/api/dosages', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',

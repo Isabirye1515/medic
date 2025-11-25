@@ -61,7 +61,7 @@ const VisitModal = ({
         };
 
         // Make API call
-        const response = await fetch('http://localhost:8080/medic/visits', {
+        const response = await fetch('http://localhost:8080/visits', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

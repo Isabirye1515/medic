@@ -31,7 +31,7 @@ const BedManagement = () => {
   const [showModal, setShowModal] = useState(false);
   const [currentBed, setCurrentBed] = useState(null);
 
-  const API_BASE = 'http://localhost:8080/medic/beds';
+  const API_BASE = 'http://localhost:8080/beds';
 
   // Fetch beds
   const fetchBeds = async () => {

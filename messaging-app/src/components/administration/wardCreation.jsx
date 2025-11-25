@@ -35,7 +35,7 @@ const WardCreationForm = () => {
         onSubmit: async (values, { resetForm }) => {
             setSubmitting(true);
             try {
-                const response = await fetch('http://localhost:8080/medic/wards', {
+                const response = await fetch('http://localhost:8080/wards', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',

@@ -30,7 +30,7 @@ const MedicalReport = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const API_BASE = 'http://localhost:8080/medic/api/reports';
+  const API_BASE = 'http://localhost:8080/api/reports';
 
   const loadReport = async () => {
     if (!patientId) {

@@ -29,7 +29,7 @@ const PatientTable = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        fetch('http://localhost:8080/medic/api/patients')
+        fetch('http://localhost:8080/api/patients')
             .then(res => res.json())
             .then(data => {
                 setPatients(data);

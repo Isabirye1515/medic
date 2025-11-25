@@ -43,7 +43,7 @@ const BedCreationForm = () => {
     const fetchWards = async () => {
       setLoading(true);
       try {
-        const response = await fetch('http://localhost:8080/medic/wards');
+        const response = await fetch('http://localhost:8080/wards');
         const data = await response.json();
         setWards(data);
       } catch (error) {
@@ -68,7 +68,7 @@ const BedCreationForm = () => {
     onSubmit: async (values, { resetForm }) => {
       setSubmitting(true);
       try {
-        const response = await fetch('http://localhost:8080/medic/beds', {
+        const response = await fetch('http://localhost:8080/beds', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(values) // ✅ directly send with nested ward

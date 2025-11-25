@@ -25,7 +25,7 @@ const DiagnosisManager = () => {
   // Fetch all diagnoses
   const fetchDiagnoses = async () => {
     try {
-      const res = await fetch("http://localhost:8080/medic/diagnoses");
+      const res = await fetch("http://localhost:8080/diagnoses");
       const data = await res.json();
       setDiagnoses(data);
     } catch (err) {
@@ -49,7 +49,7 @@ const DiagnosisManager = () => {
     setLoading(true);
     try {
       const res = await fetch(
-        `http://localhost:8080/medic/diagnoses/${selectedDiagnosis.id}`,
+        `http://localhost:8080/diagnoses/${selectedDiagnosis.id}`,
         {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
@@ -81,7 +81,7 @@ const DiagnosisManager = () => {
     if (!window.confirm("Are you sure you want to delete this diagnosis?"))
       return;
     try {
-      const res = await fetch(`http://localhost:8080/medic/diagnoses/${id}`, {
+      const res = await fetch(`http://localhost:8080/diagnoses/${id}`, {
         method: "DELETE",
       });
       if (res.ok) {

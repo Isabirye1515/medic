@@ -25,7 +25,7 @@ const VisitsManager = () => {
   const [loading, setLoading] = useState(false);
   const [notification, setNotification] = useState(null);
 
-  const API_BASE = "http://localhost:8080/medic/visits";
+  const API_BASE = "http://localhost:8080/visits";
 
   // Fetch visits
   const fetchVisits = async () => {

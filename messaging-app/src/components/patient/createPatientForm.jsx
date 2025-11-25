@@ -70,7 +70,7 @@ const PatientForm = ({ isOpen, onClose }) => {
           dateOfBirth: formattedDate,
         };
 
-        const response = await fetch('http://localhost:8080/medic/api/patients', {
+        const response = await fetch('http://localhost:8080/api/patients', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

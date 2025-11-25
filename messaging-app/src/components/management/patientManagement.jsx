@@ -36,7 +36,7 @@ const PatientManagement = () => {
   const [saving, setSaving] = useState(false);
   const [notification, setNotification] = useState(null);
 
-  const baseUrl = "http://localhost:8080/medic/api/patients";
+  const baseUrl = "http://localhost:8080/api/patients";
 
   // Fetch patients
   const fetchPatients = async () => {

@@ -30,7 +30,7 @@ const AddressManagement = () => {
   const [showModal, setShowModal] = useState(false);
   const [currentAddress, setCurrentAddress] = useState(null);
 
-  const API_BASE = 'http://localhost:8080/medic/api/addresses';
+  const API_BASE = 'http://localhost:8080/api/addresses';
 
   const fetchAddresses = async () => {
     try {

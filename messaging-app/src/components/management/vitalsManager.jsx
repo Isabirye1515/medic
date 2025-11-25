@@ -25,7 +25,7 @@ const VitalsManager = () => {
   // Fetch vitals list
   const fetchVitals = async () => {
     try {
-      const res = await fetch("http://localhost:8080/medic/vitals");
+      const res = await fetch("http://localhost:8080/vitals");
       const data = await res.json();
       setVitals(data);
     } catch (err) {
@@ -59,7 +59,7 @@ const VitalsManager = () => {
   const handleUpdate = async () => {
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:8080/medic/vitals", {
+      const res = await fetch("http://localhost:8080/vitals", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(selectedVital),
@@ -88,7 +88,7 @@ const VitalsManager = () => {
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure you want to delete this record?")) return;
     try {
-      const res = await fetch(`http://localhost:8080/medic/vitals/${id}`, {
+      const res = await fetch(`http://localhost:8080/vitals/${id}`, {
         method: "DELETE",
       });
       if (res.ok) {

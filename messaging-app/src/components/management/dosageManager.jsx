@@ -21,7 +21,7 @@ import {
 } from '@carbon/react';
 import { Add, Edit, TrashCan } from '@carbon/icons-react';
 
-const API_BASE = 'http://localhost:8080/medic/api';
+const API_BASE = 'http://localhost:8080/api';
 
 const DosageManagement = () => {
   const [dosages, setDosages] = useState([]);

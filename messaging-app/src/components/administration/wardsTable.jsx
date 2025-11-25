@@ -37,7 +37,7 @@ const WardsTable = () => {
             setLoading(true);
             setError(null);
             try {
-                const response = await fetch('http://localhost:8080/medic/wards');
+                const response = await fetch('http://localhost:8080/wards');
                 if (!response.ok) {
                     throw new Error('Failed to fetch wards');
                 }

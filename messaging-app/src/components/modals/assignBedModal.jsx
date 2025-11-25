@@ -39,7 +39,7 @@ const BedAssignmentModal = ({
         onSubmit: async (values) => {
             setSubmitting(true);
             try {
-                const response = await fetch(`http://localhost:8080/medic/api/patients/${patient.id}/bed`, {
+                const response = await fetch(`http://localhost:8080/api/patients/${patient.id}/bed`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -72,7 +72,7 @@ const BedAssignmentModal = ({
         setLoading(true);
         try {
             // Replace with your actual endpoint to fetch available beds
-            const response = await fetch('http://localhost:8080/medic/beds/');
+            const response = await fetch('http://localhost:8080/beds/');
             if (response.ok) {
                 const beds = await response.json();
                 setAvailableBeds(beds);

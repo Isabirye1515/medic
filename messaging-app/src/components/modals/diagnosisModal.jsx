@@ -63,7 +63,7 @@ const DiagnosisModal = ({ patient, open, onClose }) => {
             setShowSuccess(false);
             
             try {
-                const url = 'http://localhost:8080/medic/diagnoses';
+                const url = 'http://localhost:8080/diagnoses';
                 const method = existingDiagnosis ? 'PUT' : 'POST';
                 
                 const diagnosisData = existingDiagnosis 

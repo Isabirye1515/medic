@@ -29,7 +29,7 @@ const PatientList = () => {
   useEffect(() => {
     const fetchPatients = async () => {
       try {
-        const response = await fetch("http://localhost:8080/medic/api/patients");
+        const response = await fetch("http://localhost:8080/api/patients");
         const data = await response.json();
 
         const enriched = data.map((p) => ({

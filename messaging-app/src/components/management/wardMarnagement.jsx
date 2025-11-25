@@ -29,7 +29,7 @@ const WardManagement = () => {
   const [showModal, setShowModal] = useState(false);
   const [currentWard, setCurrentWard] = useState(null);
 
-  const API_BASE = 'http://localhost:8080/medic/wards';
+  const API_BASE = 'http://localhost:8080/wards';
 
   // Fetch wards
   const fetchWards = async () => {

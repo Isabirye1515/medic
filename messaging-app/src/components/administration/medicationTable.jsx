@@ -43,7 +43,7 @@ const DispensersTable = () => {
     const fetchDispensers = async () => {
         setLoading(true);
         try {
-            const response = await fetch(`http://localhost:8080/medic/api/dispensers`);
+            const response = await fetch(`http://localhost:8080/api/dispensers`);
             if (!response.ok) {
                 throw new Error('Failed to fetch dispensers');
             }
@@ -77,7 +77,7 @@ const DispensersTable = () => {
     const handleDelete = async (id) => {
         if (window.confirm('Are you sure you want to delete this dispenser?')) {
             try {
-                const response = await fetch(`http://localhost:8080/medic/api/dispensers/${id}`, {
+                const response = await fetch(`http://localhost:8080/api/dispensers/${id}`, {
                     method: 'DELETE'
                 });
                 if (response.ok) {

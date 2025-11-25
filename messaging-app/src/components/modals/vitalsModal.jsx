@@ -61,7 +61,7 @@ const VitalsModal = ({ patient, open, onClose, onVitalsAdded }) => {
         if (patient && open) {
             const checkExistingVitals = async () => {
                 try {
-                    const response = await fetch(`http://localhost:8080/medic/vitals/patient/${patient.id}`);
+                    const response = await fetch(`http://localhost:8080/vitals/patient/${patient.id}`);
                     if (response.ok) {
                         const vitals = await response.json();
                         setExistingVitals(vitals);
@@ -94,8 +94,8 @@ const VitalsModal = ({ patient, open, onClose, onVitalsAdded }) => {
             
             try {
                 const url = existingVitals 
-                    ? 'http://localhost:8080/medic/vitals'  // PUT for update
-                    : 'http://localhost:8080/medic/vitals'; // POST for create
+                    ? 'http://localhost:8080/vitals'  // PUT for update
+                    : 'http://localhost:8080/vitals'; // POST for create
 
                 const method = existingVitals ? 'PUT' : 'POST';
                 

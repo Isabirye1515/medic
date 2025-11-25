@@ -20,7 +20,7 @@ import {
 } from '@carbon/react';
 import { Edit, TrashCan, Add } from '@carbon/icons-react';
 
-const API_BASE = 'http://localhost:8080/medic/api/dispensers';
+const API_BASE = 'http://localhost:8080/api/dispensers';
 
 const DispenserManagement = () => {
   const [dispensers, setDispensers] = useState([]);

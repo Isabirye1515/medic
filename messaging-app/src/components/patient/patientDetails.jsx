@@ -32,7 +32,7 @@ const PatientDetails = () => {
         // Fetch patient data
         const fetchPatient = async () => {
             try {
-                const response = await fetch(`http://localhost:8080/medic/api/patients/${id}`);
+                const response = await fetch(`http://localhost:8080/api/patients/${id}`);
                 const data = await response.json();
                 setPatient(data);
             } catch (error) {
